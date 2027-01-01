@@ -6,6 +6,7 @@ const SCROLL_TOP_THRESHOLD = 300;     // 스크롤 탑 버튼이 나타나는 �
 const NAV_SCROLL_THRESHOLD = 60;      // 네비게이션 배경이 바뀌는 기준(px)
 const REVEAL_THRESHOLD = 0.2;         // Intersection Observer 임계값
 const THEME_KEY = 'theme';            // 로컬스토리지 키
+const FORMSPREE_ENDPOINT = '';        // ← Formspree 폼 주소 (예: 'https://formspree.io/f/abcd1234')
 
 // =========================================================
 // DOM 요소 선택
@@ -104,16 +105,24 @@ renderTheme();
 // =========================================================
 // f. 스크롤 애니메이션 (Intersection Observer)
 // =========================================================
+// 섹션의 20%가 보이거나, 섹션이 화면 높이의 20%만큼 보이면 나타남
+// (세로로 아주 긴 섹션은 20%가 한 화면에 다 들어오지 않아 두 번째 조건이 필요)
+const REVEAL_STEPS = Array.from({ length: 21 }, (_, i) => (REVEAL_THRESHOLD * i) / 20);
+
 const observer = new IntersectionObserver(
   (entries) => {
-    entries.forEach(({ isIntersecting, target }) => {
-      if (isIntersecting) {
+    entries.forEach(({ intersectionRatio, intersectionRect, target }) => {
+      const isRevealed =
+        intersectionRatio >= REVEAL_THRESHOLD ||
+        intersectionRect.height >= window.innerHeight * REVEAL_THRESHOLD;
+
+      if (isRevealed) {
         target.classList.add('visible');
         observer.unobserve(target); // 한 번만 실행
       }
     });
   },
-  { threshold: REVEAL_THRESHOLD }
+  { threshold: REVEAL_STEPS }
 );
 
 revealEls.forEach((el) => observer.observe(el));
@@ -260,6 +269,14 @@ fetchRepos();
 // =========================================================
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const submitBtn = form.querySelector('button[type="submit"]');
+
+// 폼 아래 안내 문구 표시 (실패하면 에러 스타일 사용)
+const renderFormStatus = (message, isError = false) => {
+  formSuccess.className = isError ? 'form__error' : 'form__success';
+  formSuccess.textContent = message;
+};
+
 const validators = {
   name: (value) => (value.trim() ? '' : '이름을 입력해 주세요.'),
   email: (value) => {
@@ -287,25 +304,47 @@ const validateField = (field) => {
 Object.keys(validators).forEach((field) => {
   form.elements[field].addEventListener('input', () => {
     validateField(field);
-    formSuccess.textContent = '';
+    renderFormStatus('');
   });
 });
 
 // 제출 (submit 이벤트)
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault(); // 페이지 새로고침 방지
 
   const results = Object.keys(validators).map(validateField);
   const isValid = results.every(Boolean);
 
   if (!isValid) {
-    formSuccess.textContent = '';
+    renderFormStatus('');
     return;
   }
 
-  const { name } = Object.fromEntries(new FormData(form));
-  formSuccess.textContent = `${name.trim()}님, 메시지가 성공적으로 전송되었습니다. 감사합니다!`;
-  form.reset();
+  // Formspree 연결 전: 전송하지 않고 입력 확인까지만 안내
+  if (!FORMSPREE_ENDPOINT) {
+    renderFormStatus('입력 내용을 확인했습니다. 실제 전송 기능은 준비 중입니다.');
+    return;
+  }
+
+  const formData = new FormData(form);
+  submitBtn.disabled = true; // 중복 전송 방지
+  renderFormStatus('전송 중...');
+
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      body: formData,
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error(`전송 실패 (HTTP ${response.status})`);
+
+    form.reset();
+    renderFormStatus(`${formData.get('name').trim()}님, 메시지가 성공적으로 전송되었습니다. 감사합니다!`);
+  } catch (error) {
+    renderFormStatus('메시지를 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
 
 // =========================================================
