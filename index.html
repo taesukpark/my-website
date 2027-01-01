@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="웹 개발자를 꿈꾸는 교육생 lucid의 반응형 포트폴리오" />
+  <title>TaeSuk | 웹 개발자를 꿈꾸는 교육생 GN루키마리너 태숙입니다</title>
+
+  <!-- 웹 폰트 (허용 항목) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- 외부 스타일시트 -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- 외부 JavaScript: defer 로 HTML 파싱 후 실행 -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- ============ Header / Navigation ============ -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a href="#hero" class="nav__logo">lucid<span>.dev</span></a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#learning" class="nav__link">Learning</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__greeting">안녕하세요 👋</p>
+        <h1 class="hero__title">저는 <strong>GN루키마리너 태숙</strong>입니다.</h1>
+        <p class="hero__typing" aria-live="polite"><span id="typing-text"></span><span class="cursor" aria-hidden="true">|</span></p>
+        <p class="hero__desc">
+          웹 개발자를 꿈꾸는 교육생으로, 모바일·태블릿·데스크톱 어디서나
+          보기 좋은 웹을 만들고 문제를 해결하는 일에 관심이 많습니다.
+        </p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn--outline">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section about reveal" id="about">
+      <div class="container about__inner">
+        <img src="images/profile.jpg" alt="선물 상자 안에서 웃고 있는 하얀 고양이 일러스트 (lucid 프로필)" class="about__img" width="200" height="200" />
+        <div class="about__text">
+          <h2 class="section__title">About Me</h2>
+          <p>
+            저는 웹 개발자를 목표로 공부하고 있는 교육생 <strong>lucid</strong>입니다.
+            요즘 가장 큰 관심사는 웹페이지를 만드는 기술을 배우고, 직접 웹사이트를 만들며
+            그 과정에서 생기는 문제를 해결하는 것입니다.
+          </p>
+          <p>
+            특히 하나의 화면이 <strong>모바일, 태블릿, 데스크톱</strong> 등 다양한 환경에서
+            최적화된 레이아웃으로 보이는 <strong>반응형 웹</strong>을 만드는 데 관심이 많습니다.
+            이 사이트 역시 교육을 받으며 배운 내용을 직접 적용해 만들었습니다.
+          </p>
+          <ul class="about__facts">
+            <li><span>🎯 목표</span> 프론트엔드 웹 개발자</li>
+            <li><span>📚 지금</span> HTML · CSS · JavaScript 기초 다지기</li>
+            <li><span>🚀 다음</span> React 학습</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Skills ============ -->
+    <section class="section skills reveal" id="skills">
+      <div class="container">
+        <h2 class="section__title">Skills</h2>
+        <p class="section__subtitle">교육 과정에서 배우고 사용해 본 기술들입니다.</p>
+        <ul class="skills__list">
+          <li class="skill-card"><span class="skill-card__icon">🧱</span><h3>HTML5</h3><p>시맨틱 마크업, 접근성, 폼</p></li>
+          <li class="skill-card"><span class="skill-card__icon">🎨</span><h3>CSS3</h3><p>Flexbox, Grid, 변수, 미디어 쿼리</p></li>
+          <li class="skill-card"><span class="skill-card__icon">⚡</span><h3>JavaScript</h3><p>DOM, 이벤트, ES6+, fetch/async</p></li>
+          <li class="skill-card"><span class="skill-card__icon">📱</span><h3>반응형 웹</h3><p>모바일 퍼스트, 768px / 1024px</p></li>
+          <li class="skill-card"><span class="skill-card__icon">🐙</span><h3>Git &amp; GitHub</h3><p>버전 관리, GitHub Pages 배포</p></li>
+          <li class="skill-card"><span class="skill-card__icon">🛠️</span><h3>VS Code</h3><p>Live Server, 개발자 도구</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Learning (교육생으로 알게 된 학습 내용) ============ -->
+    <section class="section learning reveal" id="learning">
+      <div class="container">
+        <h2 class="section__title">What I Learned</h2>
+        <p class="section__subtitle">교육생으로 공부하며 정리한 웹 개발 핵심 개념입니다.</p>
+        <div class="learning__grid">
+          <article class="learn-card">
+            <h3>1. 시맨틱 태그를 쓰는 이유</h3>
+            <p>
+              <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,
+              <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>는
+              태그 이름만으로 역할을 알려 줍니다. 스크린 리더와 검색 엔진이 구조를 이해하기 쉽고,
+              코드를 읽는 사람도 한눈에 영역을 파악할 수 있습니다.
+            </p>
+          </article>
+          <article class="learn-card">
+            <h3>2. Flexbox vs Grid</h3>
+            <p>
+              <strong>Flexbox</strong>는 한 방향(가로 또는 세로)으로 요소를 정렬할 때,
+              <strong>Grid</strong>는 행과 열을 동시에 다루는 2차원 배치에 적합합니다.
+              이 사이트의 네비게이션은 Flexbox, 프로젝트 카드는
+              <code>repeat(auto-fit, minmax())</code> Grid로 만들었습니다.
+            </p>
+          </article>
+          <article class="learn-card">
+            <h3>3. DOM 선택과 이벤트</h3>
+            <p>
+              <code>querySelector</code>로 요소를 찾고 <code>addEventListener</code>로
+              click, submit, scroll, input 이벤트를 연결합니다. HTML에 <code>onclick</code>을
+              쓰지 않아 구조(HTML)와 동작(JS)을 분리할 수 있습니다.
+            </p>
+          </article>
+          <article class="learn-card">
+            <h3>4. ES6+ 문법</h3>
+            <p>
+              화살표 함수로 콜백을 짧게, 구조분해 할당으로 객체에서 필요한 값만 꺼내고,
+              <code>map</code>/<code>filter</code>/<code>forEach</code>로 데이터를 화면용 HTML로
+              변환합니다. 템플릿 리터럴로 HTML 문자열도 쉽게 만들 수 있습니다.
+            </p>
+          </article>
+          <article class="learn-card">
+            <h3>5. 이벤트 → 상태 → 렌더링</h3>
+            <p>
+              사용자가 버튼을 누르면(이벤트) 변수 값이 바뀌고(상태),
+              그 값을 기준으로 화면을 다시 그립니다(렌더링). 다크 모드, 프로젝트 로딩, 폼 검증 모두
+              이 흐름으로 동작하며, 이는 React의 state 개념의 기초가 됩니다.
+            </p>
+          </article>
+          <article class="learn-card">
+            <h3>6. 비동기와 API</h3>
+            <p>
+              <code>fetch</code>와 <code>async/await</code>로 GitHub API를 호출하고,
+              <code>try/catch</code>로 오류를 처리합니다. 실제 서비스처럼 로딩·성공·에러·빈 상태를
+              각각 다른 UI로 보여 주는 것이 중요하다는 것을 배웠습니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Projects (GitHub API) ============ -->
+    <section class="section projects reveal" id="projects">
+      <div class="container">
+        <h2 class="section__title">Projects</h2>
+        <p class="section__subtitle">GitHub 저장소 목록을 API로 불러와 보여 줍니다.</p>
+
+        <!-- 언어 필터 버튼 (보너스: JS가 동적으로 생성) -->
+        <div class="filters" id="filters" role="group" aria-label="언어별 필터"></div>
+
+        <!-- 상태별 UI가 렌더링되는 영역 -->
+        <div class="projects__status" id="projects-status" aria-live="polite"></div>
+        <div class="projects__grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section contact reveal" id="contact">
+      <div class="container contact__inner">
+        <h2 class="section__title">Contact</h2>
+        <p class="section__subtitle">궁금한 점이나 함께하고 싶은 일이 있다면 편하게 연락 주세요.</p>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="form__group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="홍길동" autocomplete="name" />
+            <p class="form__error" id="name-error"></p>
+          </div>
+          <div class="form__group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+            <p class="form__error" id="email-error"></p>
+          </div>
+          <div class="form__group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="메시지를 입력해 주세요."></textarea>
+            <p class="form__error" id="message-error"></p>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">보내기</button>
+          <p class="form__success" id="form-success" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year">2026</span> lucid. All rights reserved.</p>
+      <ul class="footer__social">
+        <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer" id="github-link">GitHub</a></li>
+        <li><a href="#contact">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 스크롤 탑 버튼 -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
