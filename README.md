@@ -31,15 +31,15 @@
 ## 📁 폴더 구조
 
 ```
-mission1-portfolio/
+my-website/
 ├── index.html          # 메인 페이지
 ├── css/
 │   └── style.css       # 외부 스타일시트
 ├── js/
 │   └── main.js         # 외부 JavaScript (defer로 연결)
 ├── images/
-│   ├── profile.jpg     # 프로필 이미지
-│   └── screenshots/    # README용 스크린샷
+│   ├── profile.svg     # 프로필 이미지
+│   └── screenshots/    # README용 스크린샷(데스크탑, 모바일, 다크모드화면 캡쳐해서 저장)
 └── README.md
 ```
 
